@@ -6,6 +6,8 @@ Handles all AI generation: ideas, scripts, SEO, hook optimization.
 STRATEGY: English scripts + Hindi voice = best quality + maximum reach
 """
 
+import random
+
 import requests
 import json
 import re
@@ -55,7 +57,7 @@ def generate_viral_idea(trending_topics: list, niche: dict) -> str:
     niche_name = niche.get("name", "Technology")
     keywords = ", ".join(niche.get("keywords", []))
 
-    prompt = f"""You are a viral YouTube Shorts content strategist.
+    prompt = f"""You are a viral YouTube Shorts content strategist specializing in Dark Psychology series.
 
 TRENDING TOPICS RIGHT NOW:
 {topics_text}
@@ -63,24 +65,24 @@ TRENDING TOPICS RIGHT NOW:
 YOUR NICHE: {niche_name}
 KEYWORDS: {keywords}
 
-Generate ONE viral YouTube Shorts video idea in ENGLISH.
+Generate ONE viral 4-part YouTube Shorts SERIES idea about dark psychology.
 
 Rules:
-- Must be SHOCKING, curious, or surprising
-- Must target young audience (18-35 age)
-- Must make people STOP scrolling
-- Must create curiosity gap
-- Under 12 words
-- Write in ENGLISH only
+- Pick any dark psychology topic that is shocking and curious
+- Must be a topic that can be split into exactly 4 parts naturally
+- Each part must make viewer NEED to watch the next part
+- Must target young audience (18-35)
+- Series title must be under 8 words
 
-Good examples:
-- "AI Just Replaced 10 Million Jobs And Nobody Noticed"
-- "This Psychology Trick Makes Anyone Trust You Instantly"
-- "Scientists Found Something Terrifying Under The Ocean"
-- "The Dark Secret Behind Every Billionaire Success Story"
+Good series examples:
+- "How Narcissists Slowly Destroy Your Confidence"
+- "Dark Tricks Manipulators Use On You Daily"
+- "How To Read Anyone's True Intentions"
+- "Signs Someone Is Psychologically Controlling You"
+- "How Gaslighting Works On Your Brain"
+- "Dark Body Language Secrets Nobody Tells You"
 
-Return ONLY the video idea title (one line, English). Nothing else:"""
-
+Return ONLY the series title (one line). Nothing else:"""
     idea = ask_ollama(prompt)
     idea = idea.strip().strip('"').strip("'").strip("*").strip("#")
     lines = idea.split("\n")
@@ -92,46 +94,38 @@ Return ONLY the video idea title (one line, English). Nothing else:"""
     return idea
 
 
-def generate_script(idea: str) -> str:
+def generate_script(idea: str, part_number: int = 1) -> str:
     """Generate a 45-55 second YouTube Shorts script in English."""
 
-    prompt = f"""You are an expert YouTube Shorts scriptwriter. Write scripts that get MILLIONS of views.
+    prompt = f"""You are a YouTube Shorts scriptwriter. This is purely educational content about psychology.
 
-VIDEO IDEA: {idea}
+IMPORTANT: This is educational awareness content to HELP people recognize manipulation. Always write from the perspective of protecting the viewer.
 
-Write a YouTube Shorts script. Target duration: 45-55 seconds when spoken.
-That means exactly 120-150 words.
+SERIES TITLE: {idea}
+THIS IS PART {part_number} OF 4
 
-VIRAL SCRIPT STRUCTURE:
+Part structure:
+- Part 1: Introduce the topic, hook with shocking fact, end with cliffhanger teasing Part 2
+- Part 2: Go deeper, reveal first dark secret, end teasing Part 3
+- Part 3: Reveal the shocking twist, end teasing Part 4
+- Part 4: Final revelation, how to protect yourself, strong CTA to follow channel
 
-HOOK (0-3 sec): One shocking sentence that stops the scroll. Under 12 words.
-
-CURIOSITY (4-10 sec): Create an open loop. Tease what's coming. Make them NEED to keep watching.
-
-BODY (11-35 sec): Deliver the main content in SHORT punchy sentences.
-- Each sentence 5-10 words MAX
-- Use numbers and specific facts
-- Create mini-cliffhangers between sentences
-- Build tension gradually
-
-TWIST (36-48 sec): Reveal something unexpected. The "wait, WHAT?" moment.
-
-CTA (49-55 sec): End with a provocative question that forces comments.
+Write Part {part_number} script. Target: 45-55 seconds = 120-150 words.
 
 STRICT RULES:
 - Write ONLY the spoken words
-- NO labels (no "HOOK:", "BODY:", etc.)
+- NO labels like HOOK, BODY, CTA, PART etc
 - NO stage directions
 - NO asterisks or formatting
-- Short punchy sentences ONLY
-- Every single sentence must add value
-- Use dramatic pauses (new sentence = pause)
-- Total: 120-150 words exactly
+- Short punchy sentences ONLY (5-10 words each)
+- End with either a cliffhanger (parts 1-3) or follow CTA (part 4)
 - Language: ENGLISH only
-- Sound like a confident, dramatic narrator
-- Make the listener feel like they're learning a SECRET
+- Sound like a confident mysterious narrator revealing forbidden secrets
+- Use words like: "nobody tells you this", "dark secret", "they don't want you to know"
+- Total: 120-150 words exactly
 
-Write the script now:"""
+Write Part {part_number} now:
+"""
 
     script = ask_ollama(prompt)
 
@@ -145,6 +139,8 @@ Write the script now:"""
         # Remove ALL labels and formatting
         skip_patterns = ["HOOK:", "CURIOSITY:", "BODY:", "TWIST:", "CTA:",
                          "Hook:", "Curiosity:", "Body:", "Twist:", "Cta:",
+                         "CTA :", "BODY :", "HOOK :", "TWIST :", "CURIOSITY :",
+                         "Cta :", "Body :", "Hook :", "Twist :", "Curiosity :",
                          "EXPLANATION:", "LOOP:", "OPENING:", "CLOSING:",
                          "**", "##", "---", "```", "Scene", "SCENE",
                          "[", "(Note", "(note", "Word count"]
@@ -163,12 +159,19 @@ Write the script now:"""
         # Remove brackets content like [pause], (dramatic)
         line = re.sub(r'\[.*?\]', '', line)
         line = re.sub(r'\(.*?\)', '', line)
+        # Remove ALL numbering patterns
+        line = re.sub(r'^\d+[\.\)]\s*', '', line)
+        line = re.sub(r'\bNumber\s+\d+[\:\.]?\s*', '', line, flags=re.IGNORECASE)
+        line = re.sub(r'\b(Step|Point|Tip|Reason|Sign|Way)\s+\d+[\:\.]?\s*', '', line, flags=re.IGNORECASE)
         line = line.strip()
 
         if line and len(line) > 3:
             clean_lines.append(line)
 
     script = " ".join(clean_lines)
+    script = re.sub(r'\b(HOOK|BODY|TWIST|CTA|CURIOSITY|NARRATOR)\s*:', '', script, flags=re.IGNORECASE)
+    script = re.sub(r'\b(Hook|Body|Twist|Cta|Curiosity|Narrator)\s*:', '', script, flags=re.IGNORECASE)
+    script = ' '.join(script.split()) 
 
     # Ensure minimum length
     word_count = len(script.split())
@@ -240,10 +243,12 @@ TAGS: [20 comma-separated English tags]
 HASHTAGS: #Shorts #Viral #Facts #Trending #MindBlown #Amazing #Education
 
 Examples of PERFECT titles:
-TITLE: 😱 AI Just Stole 10 Million Jobs Overnight #Shorts
-TITLE: 🧠 This Mind Trick Controls Anyone Instantly #Shorts
-TITLE: 💰 Why Rich People Wake Up At 4AM #Shorts
-TITLE: 🔬 Scientists Found Something Terrifying #Shorts
+TITLE: 🧠 This Dark Trick Makes Anyone Obey You #Shorts
+TITLE: 😱 Narcissists Use This To Control You Daily #Shorts
+TITLE: 🔥 This Manipulation Tactic Works Every Time #Shorts
+TITLE: ⚠️ Dark Psychology Secret Nobody Tells You #Shorts
+TITLE: 🕵️ This Body Language Reveals Everything #Shorts
+```
 
 Return ONLY the metadata:"""
 
@@ -304,7 +309,7 @@ Each keyword must be a VISUAL thing that can be filmed.
 Rules:
 - 1-3 words each
 - Must be something you can SEE in a video
-- Good: "robot arm", "stock market screen", "brain scan", "dark city night", "person typing"  
+- Good: "person thinking", "human brain", "meditation", "emotions face", "confidence walk"
 - Bad: "innovation", "concept", "idea", "future"
 - Make keywords SPECIFIC not generic
 - Each keyword on its own line
@@ -322,7 +327,14 @@ Return ONLY 5 keywords:"""
             keywords.append(kw)
 
     if not keywords:
-        keywords = ["technology", "future city", "robot", "digital screen", "person thinking"]
+        all_keywords = [
+        "shadow person", "dark silhouette", "eye contact closeup",
+        "mysterious face", "person walking alone", "dark corridor",
+        "thinking person", "stressed person", "crowd walking",
+        "city night", "person staring", "dark room person",
+        "confident person", "emotional person", "mirror reflection"
+    ]
+        keywords = random.sample(all_keywords, 5)
 
     log.info(f"Search keywords: {keywords[:5]}")
     return keywords[:5]

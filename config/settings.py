@@ -34,11 +34,11 @@ for d in [ASSETS_DIR, OUTPUT_DIR, TEMPLATES_DIR, LOGS_DIR]:
 
 # Pexels - Free stock video/images
 # Sign up: https://www.pexels.com/api/
-PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "QQiaLu3hY6CyKsB3JnttbUutfzGxwxXGeBBdkJ7UPszx8d5V1GhH2Hbx")
+PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "toN4xcxMJHBvrpGeXFIj41K3fmRRv6aMSMgTlnzl7gVRiSk75ffiJWqL")
 
 # Pixabay - Free stock video/images (backup)
 # Sign up: https://pixabay.com/api/docs/
-PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "QQiaLu3hY6CyKsB3JnttbUutfzGxwxXGeBBdkJ7UPszx8d5V1GhH2Hbx")
+PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "47824708-7e6eaa0754e951a01a405dac6")
 
 # YouTube Data API - Free quota (10,000 units/day)
 # Setup: https://console.cloud.google.com
@@ -60,7 +60,7 @@ OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 # ============================================================
 # LANGUAGE SETTINGS
 # ============================================================
-CONTENT_LANGUAGE = "hindi"  # "hindi" or "english"
+CONTENT_LANGUAGE = "english"  # "hindi" or "english"
 # Hindi me scripts likhega, Hinglish style (Hindi + English mix)
 # Jo Indian audience ko sabse zyada pasand aata hai
 
@@ -68,7 +68,7 @@ CONTENT_LANGUAGE = "hindi"  # "hindi" or "english"
 # FREE VOICE (edge-tts - Microsoft Edge TTS, completely free)
 # pip install edge-tts
 # ============================================================
-VOICE_NAME = "hi-IN-MadhurNeural"  # Hindi male - deep dramatic voice
+VOICE_NAME = "en-US-GuyNeural"  # Hindi male - deep dramatic voice
 # Other options:
 # "hi-IN-SwaraNeural"         - Hindi female
 # "en-US-ChristopherNeural"   - English male dramatic
@@ -82,8 +82,8 @@ VIDEO_WIDTH = 1080
 VIDEO_HEIGHT = 1920  # 9:16 vertical for Shorts
 VIDEO_FPS = 30
 VIDEO_MAX_DURATION = 59  # YouTube Shorts limit
-VIDEO_TARGET_DURATION = 35  # Target length (longer = more watch time)
-FONT_SIZE = 48  # Subtitle font size (smaller for Hindi = more readable)
+VIDEO_TARGET_DURATION = 30 # Target length (longer = more watch time)
+FONT_SIZE = 18  # Subtitle font size (smaller for Hindi = more readable)
 FONT_COLOR = "white"
 FONT_BORDER_COLOR = "black"
 FONT_BORDER_WIDTH = 4
@@ -105,9 +105,9 @@ NICHES = [
         "subreddits": ["business", "Entrepreneur", "finance", "investing"],
     },
     {
-        "name": "Psychology & Mind",
-        "keywords": ["psychology", "mind tricks", "brain", "dark psychology", "manipulation", "confidence", "body language"],
-        "subreddits": ["psychology", "todayilearned", "LifeProTips"],
+        "name": "Dark Psychology",
+        "keywords": ["dark psychology", "manipulation tactics", "mind control", "body language secrets", "persuasion techniques", "narcissist behavior", "gaslighting signs", "psychological tricks", "dark persuasion", "human behavior secrets"],
+        "subreddits": ["psychology", "darkpsychology", "socialskills", "manipulation", "narcissisticabuse"],
     },
     {
         "name": "Shocking Facts",
@@ -124,10 +124,11 @@ NICHES = [
 # ============================================================
 # SCHEDULING
 # ============================================================
-VIDEOS_PER_DAY = 4
+VIDEOS_PER_DAY = 2
 SCHEDULE_INTERVAL_HOURS = 6  # Every 6 hours = 4 videos/day
 UPLOAD_HOUR_START = 7  # Upload window start (AM)
 UPLOAD_HOUR_END = 21  # Upload window end (PM)
+DEFAULT_NICHE = 2
 
 # ============================================================
 # LOGGING

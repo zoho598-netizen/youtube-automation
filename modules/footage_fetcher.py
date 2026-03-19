@@ -35,8 +35,9 @@ def search_pexels_videos(
     params = {
         "query": query,
         "orientation": orientation,
-        "per_page": count * 2,  # Fetch extra in case some don't work
+        "per_page": count * 2,
         "size": "medium",
+        "page": random.randint(1, 5),  # Random page = different videos every time!
     }
 
     try:

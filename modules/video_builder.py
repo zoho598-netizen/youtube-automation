@@ -268,7 +268,7 @@ def build_final_video(
         f"Outline=1,"
         f"Shadow=0,"
         f"Alignment=2,"
-        f"MarginV=120,"
+        f"MarginV=50,"
         f"MarginL=50,"
         f"MarginR=50,"
         f"FontName=Arial,"

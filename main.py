@@ -75,7 +75,7 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
 
         # ── Step 1: Pick niche ──
         if niche is None:
-            niche = random.choice(NICHES)
+            niche = NICHES[2]
         result["niche"] = niche["name"]
         log.info(f"{'='*60}")
         log.info(f"NICHE: {niche['name']}")
@@ -99,7 +99,31 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
 
         # ── Step 4: Generate script ──
         log.info("Step 3/8: Generating script...")
-        script = generate_script(idea)
+        # Get current part number from series tracker
+        series_file = OUTPUT_DIR / "series_tracker.json"
+        if series_file.exists():
+            tracker = json.loads(series_file.read_text())
+            current_idea = tracker.get("current_idea", "")
+            part_number = tracker.get("part_number", 1)
+            # If same series continue, else start fresh
+            if current_idea == idea or part_number < 4:
+                if current_idea != idea:
+                    part_number = 1
+                    tracker = {"current_idea": idea, "part_number": 1}
+            else:
+                part_number = 1
+                tracker = {"current_idea": idea, "part_number": 1}
+        else:
+            part_number = 1
+            tracker = {"current_idea": idea, "part_number": 1}
+
+        script = generate_script(idea, part_number)
+        log.info(f"Generating Part {part_number}/4 of series: {idea}")
+
+        # Update tracker for next run
+        tracker["current_idea"] = idea
+        tracker["part_number"] = (part_number % 4) + 1
+        series_file.write_text(json.dumps(tracker))
         if not script or len(script) < 20:
             result["error"] = "Failed to generate script"
             return result
@@ -123,6 +147,8 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
         # ── Step 6: Generate SEO ──
         log.info("Step 6/10: Generating SEO metadata...")
         seo = generate_seo(idea, script)
+        # Add part number to title
+        seo["title"] = seo["title"].replace("#Shorts", f"Part {part_number} #Shorts")
 
         # ── Step 7: Generate voice ──
         log.info("Step 7/10: Generating voiceover...")

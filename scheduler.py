@@ -66,9 +66,7 @@ def run_scheduler(interval_hours: int = None, dry_run: bool = False):
             log.info(f"Starting video creation at {now.strftime('%Y-%m-%d %H:%M:%S')}")
             log.info(f"{'='*60}")
 
-            # Pick niche (rotate through them)
-            niche = NICHES[niche_index % len(NICHES)]
-            niche_index += 1
+            niche = NICHES[2]  # Lock to Dark Psychology
 
             result = create_single_video(niche=niche, dry_run=dry_run)
 
