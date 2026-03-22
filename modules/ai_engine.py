@@ -121,6 +121,14 @@ STRICT RULES:
 - End with either a cliffhanger (parts 1-3) or follow CTA (part 4)
 - Language: ENGLISH only
 - Sound like a confident mysterious narrator revealing forbidden secrets
+- Write this script in a dark, intense, mysterious tone.
+- Short punchy sentences. Never long.
+- Use pauses naturally (comma = short pause, period = long pause)
+- Start with a SHOCKING statement or question
+- Build tension through the middle
+- End with a haunting or thought provoking line
+- Never sound cheerful or casual
+- Sound like you are revealing a dangerous secret
 - Use words like: "nobody tells you this", "dark secret", "they don't want you to know"
 - Total: 120-150 words exactly
 
@@ -171,7 +179,23 @@ Write Part {part_number} now:
     script = " ".join(clean_lines)
     script = re.sub(r'\b(HOOK|BODY|TWIST|CTA|CURIOSITY|NARRATOR)\s*:', '', script, flags=re.IGNORECASE)
     script = re.sub(r'\b(Hook|Body|Twist|Cta|Curiosity|Narrator)\s*:', '', script, flags=re.IGNORECASE)
-    script = ' '.join(script.split()) 
+    script = ' '.join(script.split())
+
+    # Final check for unwanted intro phrases
+    unwanted_phrases = [
+        "here is a rewritten version of the youtube shorts script",
+        "here's a rewritten version of the youtube shorts script",
+        "here is the rewritten version of the youtube shorts script",
+        "here's the rewritten version of the youtube shorts script",
+        "here is your script",
+        "here's your script",
+        "here is the script",
+        "here's the script",
+    ]
+    for phrase in unwanted_phrases:
+        if script.lower().strip().startswith(phrase):
+            script = script[len(phrase):].lstrip(":")
+            log.info(f"Removed unwanted intro phrase: '{phrase}'")
 
     # Ensure minimum length
     word_count = len(script.split())
@@ -197,15 +221,19 @@ Rules:
 - Maximum 10 words
 - Must create INSTANT curiosity
 - Must feel like a secret being revealed
-- Use power words: "shocking", "never", "secret", "just discovered", "nobody knows"
+- Use a wide variety of power words: "shocking", "unbelievable", "secret", "revealed", "truth about", "dark side of", "what they hide", "finally exposed", "the real reason"
 - Language: ENGLISH only
 
-Best performing hook patterns:
-- "Nobody is talking about this [shocking thing]"
-- "This [thing] just changed everything we know"
-- "You've been lied to about [topic] your whole life"
-- "Scientists just discovered something terrifying"
-- "This is why [surprising claim]"
+Some ideas for hook patterns (you can create your own):
+- "Why is nobody talking about [shocking thing]?"
+- "The [topic] secret that changes everything."
+- "What if you could [desirable outcome]?"
+- "The dark truth behind [common belief] has been exposed."
+- "This is the real reason [surprising claim]."
+- "What if I told you that [unbelievable fact]?"
+- "The hidden danger of [everyday thing] is finally revealed."
+- "Are you making this critical mistake with [topic]?"
+- "How to really [achieve something] without [common obstacle]."
 
 Return ONLY the new hook. One sentence. Nothing else:"""
 
@@ -286,6 +314,11 @@ Return ONLY the metadata:"""
             if hts:
                 seo["hashtags"] = hts
 
+    # Add a random relevant emoji to the title
+    dark_psych_emojis = ["🤫", "🤯", "🧠", "👀", "🎭", "♟️", "⛓️", "❓", "❗️"]
+    random_emoji = random.choice(dark_psych_emojis)
+    seo["title"] = f"{random_emoji} {seo['title']}"
+
     # Ensure #Shorts is always present
     if "#Shorts" not in seo["hashtags"]:
         seo["hashtags"].insert(0, "#Shorts")
@@ -296,36 +329,32 @@ Return ONLY the metadata:"""
     return seo
 
 
-def generate_search_keywords(script: str) -> list:
-    """Generate search keywords for finding stock footage."""
+def generate_seo_keywords(script: str, idea: str, niche: dict) -> list:
+    """Generate 5-7 highly relevant SEO keywords for the video."""
 
-    prompt = f"""You need to find stock video clips for a YouTube Short.
+    niche_keywords = ", ".join(niche.get("keywords", []))
 
-SCRIPT: {script[:300]}
+    prompt = f"""You are a YouTube SEO expert.
 
-Return exactly 5 search keywords for Pexels stock video website.
-Each keyword must be a VISUAL thing that can be filmed.
+NICHE: Dark Psychology
+MAIN KEYWORDS: {niche_keywords}
+VIDEO IDEA: {idea}
+VIDEO SCRIPT:
+"{script[:300]}..."
+
+Generate 5-7 hyper-specific, high-traffic SEO keywords for this YouTube Short.
 
 Rules:
-- 1-3 words each
-- Must be something you can SEE in a video
-- Good: "person thinking", "human brain", "meditation", "emotions face", "confidence walk"
-- Bad: "innovation", "concept", "idea", "future"
-- Make keywords SPECIFIC not generic
-- Each keyword on its own line
+- Focus on "dark psychology" and related terms
+- Include 2-3 abstract, cinematic keywords for stock footage search
+- Examples of abstract keywords: "mystery", "shadows", "anonymous face", "manipulation", "mind control", "dark room", "rainy window"
+- Return ONLY a comma-separated list of keywords. No numbering, no explanation.
 
-Return ONLY 5 keywords:"""
-
-    response = ask_ollama(prompt)
-    keywords = []
-    for line in response.split("\n"):
-        kw = line.strip().strip("-").strip("*").strip("0123456789.").strip()
-        kw = re.sub(r'^\d+[\.\)]\s*', '', kw).strip()
-        # Remove quotes
-        kw = kw.strip('"').strip("'")
-        if kw and len(kw) > 1 and len(kw) < 30 and not kw.startswith("("):
-            keywords.append(kw)
-
+Example output:
+dark psychology, manipulation tricks, how to read people, mind control secrets, emotional manipulation, mystery, shadows
+"""
+    keywords_str = ask_ollama(prompt)
+    keywords = [k.strip() for k in keywords_str.split(",") if k.strip()]
     if not keywords:
         all_keywords = [
         "shadow person", "dark silhouette", "eye contact closeup",

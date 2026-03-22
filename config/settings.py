@@ -68,12 +68,16 @@ CONTENT_LANGUAGE = "english"  # "hindi" or "english"
 # FREE VOICE (edge-tts - Microsoft Edge TTS, completely free)
 # pip install edge-tts
 # ============================================================
-VOICE_NAME = "en-US-GuyNeural"  # Hindi male - deep dramatic voice
-# Other options:
+# # Voice settings
+VOICE_NAME   = "en-US-ChristopherNeural" # Deep, dramatic voice for mystery
+VOICE_RATE   = "-10%"             # Slightly faster, but still dramatic and mysterious
+VOICE_PITCH  = "-10Hz"            # Very deep pitch
+VOICE_VOLUME = "+20%"             # Loud, commanding presence
 # "hi-IN-SwaraNeural"         - Hindi female
 # "en-US-ChristopherNeural"   - English male dramatic
 # "en-US-JennyNeural"         - English female
 # "en-IN-PrabhatNeural"       - Indian English male
+# "en-US-GuyNeural"           - Standard, clear male voice
 
 # ============================================================
 # VIDEO SETTINGS
@@ -82,44 +86,112 @@ VIDEO_WIDTH = 1080
 VIDEO_HEIGHT = 1920  # 9:16 vertical for Shorts
 VIDEO_FPS = 30
 VIDEO_MAX_DURATION = 59  # YouTube Shorts limit
-VIDEO_TARGET_DURATION = 30 # Target length (longer = more watch time)
-FONT_SIZE = 18  # Subtitle font size (smaller for Hindi = more readable)
+VIDEO_TARGET_DURATION = 33 # Target length (longer = more watch time)
+FONT_SIZE = 10  # Subtitle font size (smaller for Hindi = more readable)
 FONT_COLOR = "white"
 FONT_BORDER_COLOR = "black"
 FONT_BORDER_WIDTH = 4
 SUBTITLE_STYLE = "bold"  # bold subtitles for professional look
-BACKGROUND_MUSIC_VOLUME = 0.12  # 12% volume for bg music (slightly louder)
+BACKGROUND_MUSIC_VOLUME = 0.25  # 25% volume for bg music (more present)
 
 # ============================================================
 # CONTENT NICHES (Hindi audience - India focused)
 # ============================================================
 NICHES = [
     {
-        "name": "AI & Technology",
-        "keywords": ["AI", "artificial intelligence", "technology", "ChatGPT", "automation", "future tech", "robots"],
-        "subreddits": ["technology", "artificial", "MachineLearning", "ChatGPT"],
+        "name": "Dark Psychology Facts",
+        "keywords": ["dark psychology", "manipulation tactics", "mind control", "psychological tricks", "human behavior"],
+        "subreddits": ["r/psychology", "r/manipulation", "r/socialskills"]
     },
     {
-        "name": "Money & Business",
-        "keywords": ["money", "business", "wealth", "finance", "startup", "investing", "rich", "billionaire"],
-        "subreddits": ["business", "Entrepreneur", "finance", "investing"],
+        "name": "Narcissist & Toxic People",
+        "keywords": ["narcissist signs", "toxic people", "gaslighting", "emotional abuse", "red flags"],
+        "subreddits": ["r/NarcissisticAbuse", "r/raisedbynarcissists", "r/relationship_advice"]
     },
     {
-        "name": "Dark Psychology",
-        "keywords": ["dark psychology", "manipulation tactics", "mind control", "body language secrets", "persuasion techniques", "narcissist behavior", "gaslighting signs", "psychological tricks", "dark persuasion", "human behavior secrets"],
-        "subreddits": ["psychology", "darkpsychology", "socialskills", "manipulation", "narcissisticabuse"],
+        "name": "Body Language Secrets",
+        "keywords": ["body language", "microexpressions", "lying signs", "hidden emotions", "nonverbal cues"],
+        "subreddits": ["r/psychology", "r/socialskills", "r/bodyLanguage"]
     },
     {
-        "name": "Shocking Facts",
-        "keywords": ["shocking facts", "amazing facts", "unknown facts", "did you know", "unbelievable", "mystery"],
-        "subreddits": ["todayilearned", "Damnthatsinteresting", "interestingasfuck"],
+        "name": "Persuasion & Influence",
+        "keywords": ["persuasion techniques", "influence tactics", "Robert Cialdini", "social proof", "psychological influence"],
+        "subreddits": ["r/psychology", "r/PsychologicalTricks", "r/marketing"]
     },
     {
-        "name": "Motivation & Success",
-        "keywords": ["motivation", "success", "mindset", "discipline", "habits", "billionaire lifestyle"],
-        "subreddits": ["GetMotivated", "selfimprovement", "Entrepreneur"],
+        "name": "Cult & Brainwashing Tactics",
+        "keywords": ["cult tactics", "brainwashing", "coercive control", "psychological warfare", "propaganda"],
+        "subreddits": ["r/Cults", "r/psychology", "r/exjw"]
     },
+    {
+        "name": "Stoicism & Mental Strength",
+        "keywords": ["stoicism", "mental toughness", "emotional control", "discipline mindset", "unbreakable mindset"],
+        "subreddits": ["r/Stoicism", "r/selfimprovement", "r/discipline"]
+    },
+    {
+        "name": "Power & Control Tactics",
+        "keywords": ["48 laws of power", "Robert Greene", "power dynamics", "social dominance", "alpha mindset"],
+        "subreddits": ["r/48lawsofpower", "r/psychology", "r/socialskills"]
+    },
+    {
+        "name": "Cognitive Biases & Mind Tricks",
+        "keywords": ["cognitive bias", "logical fallacies", "mental shortcuts", "confirmation bias", "psychology of decision making"],
+        "subreddits": ["r/psychology", "r/cognitiveScience", "r/neuroscience"]
+    },
+    {
+        "name": "Emotional Intelligence & Reading People",
+        "keywords": ["emotional intelligence", "reading people", "empathy manipulation", "social awareness", "dark empathy"],
+        "subreddits": ["r/emotionalintelligence", "r/psychology", "r/socialskills"]
+    }
 ]
+
+NICHE_VISUALS = {
+    "Dark Psychology Facts": [
+        "shadow person silhouette", "brain manipulation", 
+        "chess strategy dark", "puppet strings control",
+        "eye close up intense", "dark corridor alone"
+    ],
+    "Narcissist & Toxic People": [
+        "mirror reflection person", "broken relationship",
+        "person crying alone", "toxic smoke dark",
+        "arguing couple silhouette", "shattered glass"
+    ],
+    "Body Language Secrets": [
+        "person facial expression", "handshake close up",
+        "eye contact intense", "body posture confident",
+        "microexpression face", "crowd watching"
+    ],
+    "Persuasion & Influence": [
+        "chess pieces strategy", "crowd manipulation",
+        "speaker stage audience", "handshake deal",
+        "mind map brain", "domino effect"
+    ],
+    "Cult & Brainwashing Tactics": [
+        "dark hooded figures", "isolated person dark room",
+        "crowd following leader", "chains breaking free",
+        "shadowy silhouette group", "foggy abandoned place"
+    ],
+    "Stoicism & Mental Strength": [
+        "person meditating dark", "warrior silhouette sunset",
+        "mountain solo climber", "calm ocean storm",
+        "fire burning intense", "person standing rain"
+    ],
+    "Power & Control Tactics": [
+        "chess king piece", "businessman shadow power",
+        "city skyline dark night", "handshake silhouette",
+        "throne empty dark", "lion close up"
+    ],
+    "Cognitive Biases & Mind Tricks": [
+        "optical illusion abstract", "brain neurons firing",
+        "maze overhead view", "mirror distortion",
+        "decision crossroads", "puzzle pieces dark"
+    ],
+    "Emotional Intelligence & Reading People": [
+        "person deep thought", "emotional face close up",
+        "two people talking intense", "heart brain balance",
+        "empath silhouette", "crowd emotions"
+    ],
+}
 
 # ============================================================
 # SCHEDULING
@@ -128,7 +200,6 @@ VIDEOS_PER_DAY = 2
 SCHEDULE_INTERVAL_HOURS = 6  # Every 6 hours = 4 videos/day
 UPLOAD_HOUR_START = 7  # Upload window start (AM)
 UPLOAD_HOUR_END = 21  # Upload window end (PM)
-DEFAULT_NICHE = 2
 
 # ============================================================
 # LOGGING

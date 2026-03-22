@@ -22,7 +22,7 @@ def search_pexels_videos(
     count: int = 3,
     orientation: str = "portrait",
     min_duration: int = 5,
-    max_duration: int = 30,
+    max_duration: int = 60,
 ) -> List[dict]:
     """Search for videos on Pexels."""
 

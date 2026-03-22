@@ -224,7 +224,7 @@ def build_final_video(
     # Step 3: Mix voice with background music
     final_audio = voice_path
     if bg_music_path and os.path.exists(bg_music_path):
-        mixed_audio = str(OUTPUT_DIR / "mixed_audio.mp3")
+        mixed_audio = str(OUTPUT_DIR / "mixed_audio.aac")
         mix_cmd = [
             "ffmpeg", "-y",
             "-i", voice_path,
@@ -246,6 +246,7 @@ def build_final_video(
                 log.info("Background music mixed with voiceover (with fade in/out)")
             else:
                 log.warning("Music mix failed, using voice only")
+                log.error(f"FFmpeg mix error: {result.stderr}")
         except Exception as e:
             log.warning(f"Music mix error: {e}")
 
@@ -292,6 +293,7 @@ def build_final_video(
         "-pix_fmt", "yuv420p",
         "-r", str(VIDEO_FPS),
         "-t", str(target_duration),
+        "-shortest",
         "-movflags", "+faststart",
         output_path,
     ]

@@ -24,7 +24,7 @@ from modules.ai_engine import (
     generate_script,
     optimize_hook,
     generate_seo,
-    generate_search_keywords,
+    generate_seo_keywords,
 )
 from modules.voice_generator import generate_voice
 from modules.footage_fetcher import fetch_footage_for_keywords
@@ -75,7 +75,7 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
 
         # ── Step 1: Pick niche ──
         if niche is None:
-            niche = NICHES[2]
+            niche = random.choice(NICHES)
         result["niche"] = niche["name"]
         log.info(f"{'='*60}")
         log.info(f"NICHE: {niche['name']}")
@@ -99,31 +99,46 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
 
         # ── Step 4: Generate script ──
         log.info("Step 3/8: Generating script...")
-        # Get current part number from series tracker
         series_file = OUTPUT_DIR / "series_tracker.json"
+        part_number = 1
+        current_idea = None
+
         if series_file.exists():
-            tracker = json.loads(series_file.read_text())
-            current_idea = tracker.get("current_idea", "")
-            part_number = tracker.get("part_number", 1)
-            # If same series continue, else start fresh
-            if current_idea == idea or part_number < 4:
-                if current_idea != idea:
-                    part_number = 1
-                    tracker = {"current_idea": idea, "part_number": 1}
-            else:
-                part_number = 1
-                tracker = {"current_idea": idea, "part_number": 1}
+            try:
+                tracker = json.loads(series_file.read_text())
+                last_idea = tracker.get("current_idea")
+                last_part = tracker.get("part_number", 4)
+
+                if last_part < 4:
+                    # Continue the series
+                    part_number = last_part + 1
+                    current_idea = last_idea
+                    log.info(f"Continuing series: '{current_idea}' (Part {part_number}/4)")
+                else:
+                    # Start a new series
+                    log.info("Series complete. Generating a new idea.")
+                    current_idea = generate_viral_idea(trends, niche)
+            except json.JSONDecodeError:
+                log.warning("Series tracker is corrupted. Starting fresh.")
+                current_idea = generate_viral_idea(trends, niche)
         else:
-            part_number = 1
-            tracker = {"current_idea": idea, "part_number": 1}
+            # No tracker, start a new series
+            current_idea = generate_viral_idea(trends, niche)
 
-        script = generate_script(idea, part_number)
-        log.info(f"Generating Part {part_number}/4 of series: {idea}")
+        if not current_idea:
+            result["error"] = "Failed to generate a video idea."
+            return result
+        
+        result["idea"] = current_idea
+        log.info(f"Idea: {current_idea}")
 
-        # Update tracker for next run
-        tracker["current_idea"] = idea
-        tracker["part_number"] = (part_number % 4) + 1
-        series_file.write_text(json.dumps(tracker))
+        script = generate_script(current_idea, part_number)
+        log.info(f"Generating Part {part_number}/4 of series: {current_idea}")
+
+        # Update tracker for the next run
+        new_tracker_data = {"current_idea": current_idea, "part_number": part_number}
+        series_file.write_text(json.dumps(new_tracker_data))
+
         if not script or len(script) < 20:
             result["error"] = "Failed to generate script"
             return result
@@ -157,10 +172,26 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
             result["error"] = "Failed to generate voice"
             return result
 
-        # ── Step 8: Fetch stock footage ──
         log.info("Step 8/10: Fetching stock footage...")
-        keywords = generate_search_keywords(script)
+        # Get niche-specific visuals instead of random script keywords
+        from config.settings import NICHE_VISUALS
+        niche_name = niche["name"]
+        visual_pool = NICHE_VISUALS.get(niche_name, [])
+
+        if visual_pool:
+            # Pick 3 random visuals from the niche pool
+            keywords = random.sample(visual_pool, min(3, len(visual_pool)))
+            log.info(f"Using niche visuals: {keywords}")
+        else:
+            # Fallback to script keywords
+            keywords = generate_seo_keywords(script)
+            log.info(f"Using script keywords: {keywords}")
+
         clips = fetch_footage_for_keywords(keywords, clips_per_keyword=1)
+
+        if not clips:
+            log.warning("No footage found from APIs — video will use blank background")
+            clips = []
 
         # ── Step 8b: Get background music ──
         bg_music = get_background_music()

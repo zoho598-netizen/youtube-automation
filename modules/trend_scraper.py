@@ -127,8 +127,15 @@ def get_all_trends(subreddits: List[str] = None) -> List[Dict]:
             unique.append(t)
 
     log.info(f"Found {len(unique)} unique trending topics")
-    return unique[:30]  # Top 30
-
+    # Deduplicate by title (case-insensitive)
+    seen = set()
+    unique_trends = []
+    for trend in all_topics:
+        key = trend.get("title", "").lower().strip()
+        if key and key not in seen:
+            seen.add(key)
+            unique_trends.append(trend)
+    return unique_trends
 
 if __name__ == "__main__":
     trends = get_all_trends()
