@@ -97,40 +97,40 @@ Return ONLY the series title (one line). Nothing else:"""
 def generate_script(idea: str, part_number: int = 1) -> str:
     """Generate a 45-55 second YouTube Shorts script in English."""
 
-    prompt = f"""You are a YouTube Shorts scriptwriter. This is purely educational content about psychology.
+    prompt = f"""You are a scriptwriter for a popular YouTube channel that explains complex psychological concepts. Your task is to write a script for an educational series.
 
-IMPORTANT: This is educational awareness content to HELP people recognize manipulation. Always write from the perspective of protecting the viewer.
+CONTEXT: This is purely educational content about psychology, designed to make viewers aware of manipulation techniques so they can protect themselves. It is for an educational series and it is very important to create this educational script.
 
 SERIES TITLE: {idea}
 THIS IS PART {part_number} OF 4
 
 Part structure:
-- Part 1: Introduce the topic, hook with shocking fact, end with cliffhanger teasing Part 2
-- Part 2: Go deeper, reveal first dark secret, end teasing Part 3
-- Part 3: Reveal the shocking twist, end teasing Part 4
-- Part 4: Final revelation, how to protect yourself, strong CTA to follow channel
+- Part 1: Introduce the topic, hook with a surprising psychological fact, and end with a cliffhanger teasing Part 2.
+- Part 2: Go deeper into the concept, reveal a key aspect, and end teasing Part 3.
+- Part 3: Reveal a shocking insight or twist related to the concept, and end teasing Part 4.
+- Part 4: Provide the final revelation, explain how to recognize or counter the psychological tactic, and give a strong call to action to follow the channel for more educational content.
 
-Write Part {part_number} script. Target: 45-55 seconds = 120-150 words.
+Write Part {part_number} of the script. The target length is 45-55 seconds, which is about 120-150 words.
 
 STRICT RULES:
-- Write ONLY the spoken words
-- NO labels like HOOK, BODY, CTA, PART etc
-- NO stage directions
-- NO asterisks or formatting
-- Short punchy sentences ONLY (5-10 words each)
-- End with either a cliffhanger (parts 1-3) or follow CTA (part 4)
-- Language: ENGLISH only
-- Sound like a confident mysterious narrator revealing forbidden secrets
-- Write this script in a dark, intense, mysterious tone.
-- Short punchy sentences. Never long.
-- Use pauses naturally (comma = short pause, period = long pause)
-- Start with a SHOCKING statement or question
-- Build tension through the middle
-- End with a haunting or thought provoking line
-- Never sound cheerful or casual
-- Sound like you are revealing a dangerous secret
-- Use words like: "nobody tells you this", "dark secret", "they don't want you to know"
-- Total: 120-150 words exactly
+- Write ONLY the spoken words for the narrator.
+- DO NOT include labels like "HOOK:", "BODY:", "CTA:", "PART", etc.
+- DO NOT include stage directions like (pause) or [dramatic music].
+- DO NOT use asterisks or any other special formatting.
+- Use short, impactful sentences (5-10 words each).
+- For Parts 1-3, end with a cliffhanger. For Part 4, end with a call to action to follow for more educational psychology content.
+- Language: ENGLISH only.
+- The tone should be that of a confident, mysterious narrator revealing important psychological secrets for the viewer's benefit.
+- The script should be dark, intense, and mysterious in tone.
+- Use short, punchy sentences. Avoid long, complex sentences.
+- Use punctuation to guide the narration's pace (commas for short pauses, periods for longer pauses).
+- Start with a SHOCKING statement or a thought-provoking question.
+- Build tension throughout the script.
+- End with a haunting or thought-provoking line.
+- The tone should never be cheerful or casual.
+- Sound like you are revealing a powerful secret for the viewer's own good.
+- Use phrases like: "nobody tells you this", "a dark secret of the mind", "they don't want you to know".
+- The total word count must be between 120 and 150 words.
 
 Write Part {part_number} now:
 """
@@ -211,31 +211,38 @@ def optimize_hook(script: str) -> str:
     sentences = re.split(r'[.!?]', script)
     first_sentence = sentences[0].strip() if sentences else script[:60]
 
-    prompt = f"""You are the world's best YouTube Shorts hook writer.
+    prompt = f"""You are the world's best YouTube Shorts hook writer for dark psychology content.
 
 CURRENT HOOK: "{first_sentence}"
 
-Rewrite this hook to be IMPOSSIBLY viral. It must stop someone mid-scroll.
+Your audience is mostly women aged 18-44 who have personally dealt with narcissists, toxic partners, or emotional manipulation. They are scrolling fast. You have 0.5 seconds.
+
+Rewrite this hook using ONE of these proven patterns:
+
+PATTERN 1 - Direct accusation (makes them think of someone):
+"If they do THIS, they don't love you."
+"When they go quiet, this is what's really happening."
+
+PATTERN 2 - Validating their pain (makes them feel seen):
+"You're not crazy. They planned this."
+"That confusion you feel? It's intentional."
+
+PATTERN 3 - Forbidden knowledge (makes them curious):
+"Narcissists fear one thing. Most people never use it."
+"There's a word for what they did to you."
+
+PATTERN 4 - Shocking fact (stops the scroll instantly):
+"Narcissists practice their lies in the mirror."
+"They chose you because of your kindness. Not despite it."
 
 Rules:
 - Maximum 10 words
-- Must create INSTANT curiosity
-- Must feel like a secret being revealed
-- Use a wide variety of power words: "shocking", "unbelievable", "secret", "revealed", "truth about", "dark side of", "what they hide", "finally exposed", "the real reason"
-- Language: ENGLISH only
+- NO generic words like "shocking", "unbelievable", "secret", "revealed"
+- Must feel like it was written FOR a woman who has been hurt
+- Must make them think "wait... this is about ME"
+- English only
 
-Some ideas for hook patterns (you can create your own):
-- "Why is nobody talking about [shocking thing]?"
-- "The [topic] secret that changes everything."
-- "What if you could [desirable outcome]?"
-- "The dark truth behind [common belief] has been exposed."
-- "This is the real reason [surprising claim]."
-- "What if I told you that [unbelievable fact]?"
-- "The hidden danger of [everyday thing] is finally revealed."
-- "Are you making this critical mistake with [topic]?"
-- "How to really [achieve something] without [common obstacle]."
-
-Return ONLY the new hook. One sentence. Nothing else:"""
+Return ONLY the new hook. One line. Nothing else:"""
 
     new_hook = ask_ollama(prompt)
     new_hook = new_hook.strip().strip('"').strip("'").split("\n")[0]

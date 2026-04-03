@@ -88,17 +88,8 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
             log.warning("No trends found, using niche keywords as fallback")
             trends = [{"title": kw, "score": 50} for kw in niche["keywords"]]
 
-        # ── Step 3: Generate viral idea ──
-        log.info("Step 2/8: Generating viral idea...")
-        idea = generate_viral_idea(trends, niche)
-        if not idea:
-            result["error"] = "Failed to generate idea"
-            return result
-        result["idea"] = idea
-        log.info(f"Idea: {idea}")
-
-        # ── Step 4: Generate script ──
-        log.info("Step 3/8: Generating script...")
+        # ── Step 3: Resolve series idea ──
+        log.info("Step 2/8: Resolving series idea...")
         series_file = OUTPUT_DIR / "series_tracker.json"
         part_number = 1
         current_idea = None
@@ -129,6 +120,8 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
             result["error"] = "Failed to generate a video idea."
             return result
         
+        # ── Step 4: Generate script ──
+        log.info("Step 3/8: Generating script...")
         result["idea"] = current_idea
         log.info(f"Idea: {current_idea}")
 
@@ -161,7 +154,9 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
 
         # ── Step 6: Generate SEO ──
         log.info("Step 6/10: Generating SEO metadata...")
-        seo = generate_seo(idea, script)
+        # Use the same idea that was used to generate the script.
+        effective_idea = current_idea
+        seo = generate_seo(effective_idea, script)
         # Add part number to title
         seo["title"] = seo["title"].replace("#Shorts", f"Part {part_number} #Shorts")
 
@@ -222,7 +217,7 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
             log.info("Uploading to YouTube...")
             video_id = upload_video(
                 video_path=video_path,
-                title=seo.get("title", idea),
+                title=seo.get("title", effective_idea),
                 description=seo.get("description", ""),
                 tags=seo.get("tags", []),
             )
@@ -238,8 +233,8 @@ def create_single_video(niche: dict = None, dry_run: bool = False) -> dict:
                 # Record in analytics
                 record_video(
                     video_id=video_id,
-                    title=seo.get("title", idea),
-                    idea=idea,
+                    title=seo.get("title", effective_idea),
+                    idea=effective_idea,
                     niche=niche["name"],
                     script=script,
                     seo_data=seo,

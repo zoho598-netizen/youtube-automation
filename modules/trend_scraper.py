@@ -19,7 +19,6 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
 
-
 def fetch_reddit_trends(subreddits: List[str], limit: int = 10) -> List[Dict]:
     """Fetch hot posts from Reddit (free, no auth needed)."""
     topics = []
